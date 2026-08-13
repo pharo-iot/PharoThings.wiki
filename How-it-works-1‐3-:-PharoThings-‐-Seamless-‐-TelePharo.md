@@ -801,7 +801,7 @@ flowchart LR
 
 ## 13. What this analysis does not cover (transparency)
 
-To be honest about the limits of what was actually verified in this pass:
+To be honest about the limits of what was actually verified in this pass (LLM Analysis):
 
 - The individual sensor packages (`HCSR04`, `ADXL345`, `MCP9808`, `BME280`, `HD44780`) were not opened method by method — only confirmed that they exist, their dependencies as declared in the baseline, and that they follow the same general `PotDevice` pattern (peripherals + `connect`/`disconnect`) by architectural inheritance, not by line-by-line reading of each one.
 - The `StandardFirmata` firmware that runs inside the Arduino microcontroller is not in any locally cloned repository — it was not read; it is mentioned only because it is the necessary hardware-side counterpart.
