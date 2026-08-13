@@ -3,6 +3,8 @@
 > Technical reference document, written from a direct reading of the PharoThings source code (`pharo-ide/PharoThings`) and all of its dependencies (Firmata, WiringPi, TelePharo, Seamless), available locally under `pharo-local/iceberg`. Every code excerpt cited here was read from a real file during this analysis — where a conclusion is an inference (rather than a direct reading), this is explicitly noted in the text.
 >
 > Target audience: someone who already knows programming but is new to Pharo/Smalltalk. Terms specific to the Pharo ecosystem are explained the first time they appear, and there is a glossary at the end.
+>
+> *This document was generated using AI assistance. Created, manual reviewed and adjusted by: Allex OLIVEIRA*
 
 ---
 
@@ -807,5 +809,3 @@ To be honest about the limits of what was actually verified in this pass (LLM An
 - The `StandardFirmata` firmware that runs inside the Arduino microcontroller is not in any locally cloned repository — it was not read; it is mentioned only because it is the necessary hardware-side counterpart.
 - The Seamless framework itself (how it serialises objects, how it decides when to create a proxy vs. copy) was understood through the extension points that PharoThings uses (`prepareValueTransferBy:`, `transferByValue:`/`transferByReference:`, `asTransferredByValue`), not by a complete reading of the Seamless repository itself.
 - `PharoThings-Apps` (the `PotAppDevice`, a generic scaffold for "process in a loop") was read, but no concrete subclass of it was found inside PharoThings beyond the test/mock — it appears to be an extension point for framework users to build their own "application devices" (e.g. periodically pushing data to the cloud, as the quick-start guide mentions), rather than something used internally.
-
-*This file was generated using AI assistance. Created, manual reviewed and adjusted by: Allex OLIVEIRA*
