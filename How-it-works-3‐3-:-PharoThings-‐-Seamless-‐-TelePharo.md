@@ -5,6 +5,8 @@
 > This is the third document in a series (PharoThings → Seamless → TelePharo). It assumes the reader already understands the concepts from the Seamless document (transparent proxy, peer, reference, transfer strategy) — those terms are not re-explained here in detail, only reused. New terms specific to TelePharo are explained the first time they appear, and there is a glossary at the end.
 >
 > Connection to the previous documents: PharoThings uses TelePharo (via `PharoThings-RemoteToolsClient`/`Server`) for the entire "program the Raspberry Pi from afar" flow (section 8 of the PharoThings document). TelePharo in turn uses Seamless (previous document) as its "network pipe" — everything TelePharo does specifically is decide **what** to send through that pipe, and **when**.
+>
+> *This document was generated using AI assistance. Created, manual reviewed and adjusted by: Allex OLIVEIRA*
 
 ---
 
@@ -596,5 +598,3 @@ To be honest about the limits of what was actually verified in this pass (LLM An
 - `disableSlowPlugins` (called by `TlpSystemBrowser` when opening a remote browser) belongs to Calypso, not to TelePharo — the intent was described by name and context, not by the actual implementation, which was not opened.
 - `SeamlessRemoteScriptPresentation` (used by both the Playground and parts of the Browser) was not read in full — only the extensions that TelePharo adds to it (`browseIt`, `implementorsOfIt`, etc.).
 - I did not trace who exactly listens to the `announce:` of the `TlpScriptEditorRequest` event on the other side (presumably something in `TlpSystemBrowser` or in `SeamlessRemoteScriptPresentation` itself, but the exact subscriber was not confirmed).
-
-*This file was generated using AI assistance. Created, manual reviewed and adjusted by: Allex OLIVEIRA*
