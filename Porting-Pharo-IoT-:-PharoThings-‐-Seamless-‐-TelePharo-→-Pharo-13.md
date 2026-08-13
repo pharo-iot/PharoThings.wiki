@@ -34,9 +34,9 @@ These sessions investigated the portability of PharoThings and its dependencies 
 
 ## 2. PharoThings, TelePharo and Seamless architecture
 
-- **PharoThings**: 3 layers (hardware-agnostic domain → abstract driver → concrete protocol/FFI). Core in `PharoThings-Hardware-Core`. Two drivers: `ArduinoFirmataDriver` (serial, Firmata) and `RpiWiringPiDriver` (direct FFI). Baseline groups: `LocalDev` (default), `RemoteDev`, `RemoteDevServer`.
-- **Seamless**: distributed transparent proxy built on Ghost (`GHObjectGhost`, `superclass: nil`), Basys (networking) and TostSerializer (serialization). Six transfer strategies — the one most relevant to this project is `defaultByValue` vs. `defaultByReference` (see section 9).
-- **TelePharo**: orchestrates Seamless+Calypso for a remote IDE. Hijacks the server's `UIManager`. The remote Playground compiles locally and actually executes on the server via `withArgs:executeMethod:`.
+- [How it works: PharoThings](https://github.com/pharo-iot/PharoThings/wiki/How-it-works-1%E2%80%903-:-PharoThings-%E2%80%90-Seamless-%E2%80%90-TelePharo): 3 layers (hardware-agnostic domain → abstract driver → concrete protocol/FFI). Core in `PharoThings-Hardware-Core`. Two drivers: `ArduinoFirmataDriver` (serial, Firmata) and `RpiWiringPiDriver` (direct FFI). Baseline groups: `LocalDev` (default), `RemoteDev`, `RemoteDevServer`.
+- [How it works: Seamless](https://github.com/pharo-iot/PharoThings/wiki/How-it-works-2%E2%80%903-:-PharoThings-%E2%80%90-Seamless-%E2%80%90-TelePharo): distributed transparent proxy built on Ghost (`GHObjectGhost`, `superclass: nil`), Basys (networking) and TostSerializer (serialization). Six transfer strategies — the one most relevant to this project is `defaultByValue` vs. `defaultByReference` (see section 9).
+- [How it works: TelePharo](https://github.com/pharo-iot/PharoThings/wiki/How-it-works-3%E2%80%903-:-PharoThings-%E2%80%90-Seamless-%E2%80%90-TelePharo): orchestrates Seamless+Calypso for a remote IDE. Hijacks the server's `UIManager`. The remote Playground compiles locally and actually executes on the server via `withArgs:executeMethod:`.
 
 ---
 
