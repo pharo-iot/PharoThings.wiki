@@ -658,7 +658,7 @@ flowchart TB
 
 ## 12. What this analysis does not cover (transparency)
 
-To be honest about the limits of what was actually verified in this pass:
+To be honest about the limits of what was actually verified in this pass (LLM Analysis):
 
 - The exact blocking/releasing mechanism inside `SeamlessRequestResultDelivery`/`SeamlessRequestResultTimelyDelivery` (the piece that makes `SeamlessSyncRequestContext >> sendRequest:` "wait" for the response) was not opened in full — I described the observable behaviour (blocks until the response arrives, with an optional timeout configurable via `requestProcessingTimeout`), but did not confirm the exact synchronisation primitive used underneath.
 - The binary format of Tost (`TostFormat` and its subclasses — `TostDuplicatedObjectFormat`, `TostNewObjectOfNewClassFormat` etc.) was understood in general terms (incremental format, reusing references to objects/classes already seen in the stream) but not byte by byte, unlike the Firmata protocol which I documented byte by byte in the PharoThings document — Tost is significantly more complex (it is a generic object-graph serialiser, not a fixed protocol with a handful of message types) and a complete treatment would require its own dedicated analysis.
