@@ -5,6 +5,8 @@
 > This document follows the same format as the previous document on PharoThings, and assumes the reader already has a basic understanding of Pharo (image, Playground, messages). New terms specific to Seamless are explained the first time they appear, and there is a glossary at the end.
 >
 > Connection to the previous document: PharoThings uses Seamless under the hood to implement `PotRemoteBoard` and the entire "remote development" flow (section 8 of that document). This document explains **how Seamless makes that magic work**, from the inside out.
+>
+> *This document was generated using AI assistance. Created, manual reviewed and adjusted by: Allex OLIVEIRA*
 
 ---
 
@@ -666,5 +668,3 @@ To be honest about the limits of what was actually verified in this pass (LLM An
 - `SeamlessLearningProxy` (mentioned inside the Ghost package as `Ghost-Learning`) appears to be a mechanism related to "learning proxies" (possibly adaptive behaviour caching) — this part was not investigated; it did not appear on the main path used by PharoThings nor in the central tests I read.
 - The test `testEvaluatingBlockWhichCallRecursiveBlockEvaluationToSenderPeerWithNonLocalReturn` is marked `<expectedFailure>` in the repository itself — meaning the "non-local return crossing a recursive cross-peer call" scenario has a known gap documented by the maintainers, reported here as found, without attempting to explain or minimise it.
 - The `Seamless-GTSupport` and `Seamless-Logging` packages were not investigated — by their names they appear to be integrations with GT visual tools (which, as seen in the PharoThings document, are largely obsolete in Pharo 11) and a request logging system, respectively, but neither was opened.
-
-*This file was generated using AI assistance. Created, manual reviewed and adjusted by: Allex OLIVEIRA*
