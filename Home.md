@@ -41,3 +41,33 @@ Single-document synthesis of the three-part series, with Pharo 13 compatibility 
 Porting reference for the full stack (PharoThings + Seamless + TelePharo) from Pharo 9 to Pharo 13. Documents every incompatibility observed in a real image, with before/after for each fix applied.
 
 Covers: deprecated APIs, removed classes, changed method signatures, `GTTools` → `StInspector` migration, Spec1 → Spec2 incompatibilities, Metacello/Iceberg loading issues.
+
+### [Calypso — Fixes](https://github.com/pharo-iot/PharoThings/wiki/Session-%2301-%E2%80%90-Calypso)
+
+15 problems found and fixed while porting Calypso to Pharo 13: stale class names, missing classes, baseline/repository mismatches, and two rounds of bugs that only surfaced at runtime once the tools were actually used.
+
+Covers: 4 API renames (`ClyContextSelectionStrategy` → `...Annotation`), 4 test superclass typos, `ClyUpdateBrowserCommand` reconstruction, `CompiledBlock` missing 5 selectors, `ClyDebugger` missing `navigateSpawnedFullBrowser:`, `OCBlockNode` missing `compiledMethod`, both baseline trims, `ClyClassChange` reconstruction.
+
+---
+
+### [Calypso — Handoff](https://github.com/pharo-iot/PharoThings/wiki/Session-%2301-%E2%80%90-Handoff)
+
+Checkpoint between the Calypso port and the next session (Seamless). Starting point, summary of all 15 fixes, validation pass results, and what was still open — written so the next session could pick up without re-reading the full fixes document.
+
+Covers: automated test results (80/80 + 1687/1687), live hands-on validation checklist, open items, and the design detail that connected Calypso's fix work directly to what Seamless needed next.
+
+---
+
+### [Seamless — Fixes](https://github.com/pharo-iot/PharoThings/wiki/Session-%2302-%E2%80%90-Seamless)
+
+7 problems found and fixed during the first real end-to-end client↔server connection test of Seamless on Pharo 13 (two live images: v5 server, v6 client, v1 read-only pristine reference).
+
+Covers: deprecated `Semaphore>>wait:` crashing the reader process and corrupting the connection pool, `BlockClosure>>prepareValueTransferBy:` nil crashes on constant/clean blocks, `TostSerializer` `CleanBlockClosure`/`ConstantBlockClosure` materialization (Pharo 11 block redesign never accounted for), `SeamlessRemoteClassCompiler` API drift (6 points), `SeamlessProxy>>remoteInspection` pragma convention change.
+
+---
+
+### [Seamless — Handoff](https://github.com/pharo-iot/PharoThings/wiki/Session-%2302-%E2%80%90-Handoff)
+
+Checkpoint between the Seamless fix work and the next session (TelePharo). Full validation pass documented with the exact commands — repeatable. 20 of 21 manual checks pass; one known open item (identity round-trip for captured locals returns a raw `SeamlessObjectReference` instead of a proxy).
+
+Covers: validation pass (connection, environment, by-reference, by-value, blocks, exceptions, recursive evaluate, async, non-local return, reverse direction, Inspector tab), automated regression suite results, open items prioritized by TelePharo impact.
