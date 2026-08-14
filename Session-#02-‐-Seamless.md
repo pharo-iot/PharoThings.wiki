@@ -219,5 +219,4 @@ Confirms: interactive remote evaluation was never a plain-Inspector feature, so 
 - Not verified: `CompiledBlock`/`CompiledCode` Tost materialization across word sizes (32↔64-bit).
 - Out of scope, known upstream gap: recursive non-local-return test, `<expectedFailure>`.
 - Deferred: WiringPi/Firmata fixes, TlpPlayground2 activation.
-- **Nothing committed yet.** All seven fixes (items 1–4, 6, 7; item 5 needed no code change) exist only as live compiled changes on v5/v6. No commits made against `oliveiraallex/seamless` or `oliveiraallex/TostSerializer`.
 - Unaudited risk: item 6 showed one method can accumulate several compounding points of drift across Pharo compiler redesigns without being caught until actually exercised. No systematic sweep of the rest of `Seamless-NewToolsSupport`/`Seamless-GTSupport` against current APIs has been done — items 6 and 7 were found only because real usage surfaced them.
