@@ -1,4 +1,4 @@
-## Fixes to the `pharo-iot/seamless` and `pharo-iot/tostserializer` branch (dev13) for Pharo 13 - [PR #54](https://github.com/pharo-ide/Seamless/pull/54) [PR #10](https://github.com/pharo-ide/TostSerializer/pull/10)
+## Fixes to the `pharo-ide/seamless` and `pharo-ide/tostserializer` branch (dev13) for Pharo 13 - [PR #54](https://github.com/pharo-ide/Seamless/pull/54) [PR #10](https://github.com/pharo-ide/TostSerializer/pull/10)
 
 > First end-to-end client↔server test of Seamless in this project (previously only validated by loading). Images: **v5** = server (`TestSeamlessServer`, port 40417), **v6** = client (`TestSeamlessClient3`/`4`), **v1** = read-only pristine reference clone of `pharo-ide/Seamless`/`Calypso` (`Pharo 13.0 - 64bit - v1\pharo-local\iceberg\pharo-ide\`).
 >
@@ -20,7 +20,7 @@
 
 ## Starting point → final point
 
-Connection layer (1–5): fixed, stable, self-healing. `evaluate:`/`evaluateAsync:` work for all block types. Full regression pass on every scenario in `Seamless-Como-Funciona.md` (creation/manipulation by reference, forced by-value, exceptions, non-local return, recursive evaluate, identity round-trip) — all pass. Sessions/servers closed clean on both images.
+Connection layer (1–5): fixed, stable, self-healing. `evaluate:`/`evaluateAsync:` work for all block types. Full regression pass on every scenario in `Seamless-how-it-works.md` (creation/manipulation by reference, forced by-value, exceptions, non-local return, recursive evaluate, identity round-trip) — all pass. Sessions/servers closed clean on both images.
 
 Inspector layer (6–7): item 6 is a real, separately-confirmed bug, fixed but **not** the cause of the reported symptom (Inspector "Remote" tab on a `SeamlessProxy` showing a static error instead of a live browser). Actual cause isolated and fixed in item 7: `remoteInspection` used the old zero-arg pragma convention NewTools no longer supports. Reshaped to `remoteInspection: aBuilder`, applied on both images, and verified end-to-end against a live client↔server connection — the presenter now builds cleanly and returns real remote-object data instead of the "no presenter builder" warning.
 
@@ -99,7 +99,7 @@ Sessions closed clean at end of this arc on both images — zero registered peer
 
 **Found via:** Inspector "Remote" tab on a `SeamlessProxy` showing `MessageNotUnderstood: #getSourceFromRequestorSelection` instead of a live browser. (Later shown in item 7 to be an incidental trigger, not the actual cause of the tab failure.)
 
-**Git history (`oliveiraallex/seamless`):**
+**Git history (`pharo-ide/seamless`):**
 - `961bc3e` "moved from smalltalkhub" — original pre-2021 inline implementation.
 - `bb6fa74` — Marcus Denker <marcus.denker@inria.fr>, 2021-06-17 — rewrote to use `getSourceFromRequestorSelection`/`compileDoit`/`noPattern:`, all valid Pharo 9 `OpalCompiler` API at the time (authored by a Pharo core dev, not a fork mistake).
 - `8f8879d` — "Remove previous extensions..."
