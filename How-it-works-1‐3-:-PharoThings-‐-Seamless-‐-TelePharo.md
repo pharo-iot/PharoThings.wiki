@@ -3,8 +3,6 @@
 > Technical reference document, written from a direct reading of the PharoThings source code (`pharo-ide/PharoThings`) and all of its dependencies (Firmata, WiringPi, TelePharo, Seamless), available locally under `pharo-local/iceberg`. Every code excerpt cited here was read from a real file during this analysis — where a conclusion is an inference (rather than a direct reading), this is explicitly noted in the text.
 >
 > Target audience: someone who already knows programming but is new to Pharo/Smalltalk. Terms specific to the Pharo ecosystem are explained the first time they appear, and there is a glossary at the end.
->
-> *This document was generated using AI assistance. Created, manual reviewed and adjusted by: Allex OLIVEIRA*
 
 ---
 
@@ -250,7 +248,13 @@ driver: aBoardDriver
 
 In other words: `ArduinoBoardUno new` already opens the serial port. There is no separate "now connect" step. This is a design decision worth understanding before touching anything: creating the board object **is** the act of connecting to it.
 
-`PotBoard` also registers itself with the **`SessionManager`** (`current: aBoard` calls `SessionManager default registerUserClassNamed: self name`) — Pharo's mechanism for "run something when the image saves/opens/closes". That is why the class-side methods `startUp:`/`shutDown:` exist: when you save the image with the Raspberry Pi plugged in and reopen it later, the board reconnects itself (`connectWithExistingState`) without losing the pin configuration you had already set up.
+`PotBoard` also registers itself with the **`SessionManager`** (`current: aBoard` calls `SessionManager default registerUserClassNamed: self name`) — Pharo's mechanism for "run something when the image saves/opens/closes". That is why the class-side methods `startUp:`/`shutDown:` exist. Their behaviour, read directly from the code:
+
+- **`startUp: true`** (image opening after a full restart — the typical "reopen on Pi reboot" case): calls `Current connect` — full reconnect, reconfigures everything from scratch.
+- **`startUp: false`** (image resuming after a mid-session snapshot save): calls `Current connectWithExistingState` — reconnects the driver but preserves the pin configuration already in memory, without resending mode/value commands that would disturb manually adjusted pin states.
+- **`shutDown: quitting`**: calls `Current disconnect` — always, whether quitting or just snapshotting.
+
+In other words: restarting the Pi image reconnects fully; saving a snapshot and continuing reconnects minimally. Either way, the board is never left in an undefined state after an image lifecycle event.
 
 ### 4.2 `PotBoardConnector` and `PotBoardPin`/`PotGPIO` — physical topology
 
@@ -727,7 +731,7 @@ After running, it automatically updates the local copy (`updateLocalCopy`) — t
 
 ## 9. Inspector visual tools (GTTools) — note on current status
 
-The `PharoThings-GTTools` package adds extra panels when you open the **Inspector** (Pharo's standard tool for examining the state of an object) on a `PotBoard`/`PotBoardConnector` — a connectors tab, a devices tab, a pins tab, and a mini-editor for running commands right there. **Relevant context from this analysis session**: this layer was built on top of the old GT-Toolkit/Glamour (pragma `<gtInspectorPresentationOrder:>`), which **no longer exists in Pharo 11** — it was confirmed, by reading both sides, that the current Inspector (`StInspector`, in the `NewTools` package) uses a different convention (`<inspectorPresentationOrder:title:>` with `inspectionXxx:` methods). This does not affect hardware operation at all (you can still write `board writeDigitalValue:into:` normally) — it only affects this extra visual Inspector layer, which is the subject being ported in parallel to this analysis.
+The `PharoThings-GTTools` package adds extra panels when you open the **Inspector** (Pharo's standard tool for examining the state of an object) on a `PotBoard`/`PotBoardConnector` — a connectors tab, a devices tab, a pins tab, and a mini-editor for running commands right there. **Relevant context from this analysis session**: this layer was built on top of the old GT-Toolkit/Glamour (pragma `<gtInspectorPresentationOrder:>`), which **is no longer processed by the Inspector starting from Pharo 11** — the pragma and the GLM builder code (`composite fastTable`, `GLMGenericAction`) are still present in the image, but the current Inspector (`StInspector`, in the `NewTools` package) does not recognise them. It uses a different convention (`<inspectorPresentationOrder:title:>` with `inspectionXxx:` methods). This does not affect hardware operation at all (you can still write `board writeDigitalValue:into:` normally) — it only affects this extra visual Inspector layer, which is the subject being ported in parallel to this analysis.
 
 ---
 
@@ -809,3 +813,5 @@ To be honest about the limits of what was actually verified in this pass (LLM An
 - The `StandardFirmata` firmware that runs inside the Arduino microcontroller is not in any locally cloned repository — it was not read; it is mentioned only because it is the necessary hardware-side counterpart.
 - The Seamless framework itself (how it serialises objects, how it decides when to create a proxy vs. copy) was understood through the extension points that PharoThings uses (`prepareValueTransferBy:`, `transferByValue:`/`transferByReference:`, `asTransferredByValue`), not by a complete reading of the Seamless repository itself.
 - `PharoThings-Apps` (the `PotAppDevice`, a generic scaffold for "process in a loop") was read, but no concrete subclass of it was found inside PharoThings beyond the test/mock — it appears to be an extension point for framework users to build their own "application devices" (e.g. periodically pushing data to the cloud, as the quick-start guide mentions), rather than something used internally.
+
+*This document was generated using AI assistance. Created, manual reviewed and adjusted by: Allex OLIVEIRA*
